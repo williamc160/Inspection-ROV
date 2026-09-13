@@ -2,6 +2,44 @@ FROM arm32v7/debian:bullseye-slim
 
 ENV DEBIAN_FRONTEND=noninteractive
 
+LABEL version="0.1.0"
+
+LABEL authors='[
+  {
+    "name": "William Cann",
+    "email": "williamcann160@hotmail.com"
+  }
+]'
+
+LABEL company='{
+  "about": "PercyROV camera streaming subsystem",
+  "name": "William Cann",
+  "email": "williamcann160@hotmail.com"
+}'
+
+LABEL links='{
+  "github": "https://github.com/williamc160/Inspection-ROV"
+}'
+
+LABEL type="device-integration"
+
+LABEL tags='[
+  "camera",
+  "video",
+  "rov",
+  "h264",
+  "streaming"
+]'
+
+LABEL permissions='{
+  "HostConfig": {
+    "Privileged": true,
+    "NetworkMode": "host",
+    "Binds": [
+      "/run/udev:/run/udev:ro"
+    ]
+  }
+}'
 RUN printf '%s\n' \
     'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20260831T235959Z bullseye main' \
     'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/20260831T235959Z bullseye-security main' \
