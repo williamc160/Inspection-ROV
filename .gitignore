@@ -1,0 +1,9 @@
+# Docker image exports
+*.tar.gz
+
+# Build/debug logs
+*.log
+
+# Temporary files
+*.tmp
+*.swp
