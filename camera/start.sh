@@ -24,6 +24,6 @@ exec gst-launch-1.0 -v \
     ! v4l2h264enc extra-controls="controls,video_bitrate=${BITRATE_BPS},repeat_sequence_header=1" \
     ! "video/x-h264,stream-format=byte-stream,alignment=au,level=(string)4" \
     ! rtph264pay config-interval=1 pt=96 \
-    ! udpsink host=${HOST} port=${PORT} sync=false async=false
-
-
+    ! tee name=rtp \
+    rtp. ! queue ! udpsink host=${HOST} port=${PORT} sync=false async=false \
+    rtp. ! queue ! udpsink host=127.0.0.1 port=5602 sync=false async=false

@@ -2,7 +2,7 @@ FROM arm32v7/debian:bullseye-slim
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-LABEL version="0.1.0"
+LABEL version="0.1.1x"
 
 LABEL authors='[{"name":"William Cann"}]'
 
